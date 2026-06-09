@@ -14,3 +14,7 @@ buildscript {
         classpath(libs.vanniktech.publish.gradle.plugin)
     }
 }
+
+subprojects {
+    apply from: rootProject.file("gradle/artifactory-publish.gradle")
+}

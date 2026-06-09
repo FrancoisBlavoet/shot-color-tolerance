@@ -1,0 +1,22 @@
+// Same publish config as instacart-android gradle/publishing.gradle (icRepo, same URL and credentials).
+// Requires ARTIFACTORY_USERNAME / ARTIFACTORY_PASSWORD (or instacart_artifactory_username / instacart_artifactory_password).
+
+def propOrEnv(String... names) {
+    def p = rootProject
+    return names.findResult { p.hasProperty(it) ? p.getProperty(it) : System.getenv(it) }
+}
+
+plugins.withId("com.vanniktech.maven.publish") {
+    publishing {
+        repositories {
+            maven {
+                name = "icRepo"
+                url = "https://unata.jfrog.io/unata/instacart-maven-virtual"
+                credentials {
+                    username = propOrEnv("ARTIFACTORY_USERNAME", "instacart_artifactory_username")
+                    password = propOrEnv("ARTIFACTORY_PASSWORD", "instacart_artifactory_password")
+                }
+            }
+        }
+    }
+}
